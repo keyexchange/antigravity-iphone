@@ -1,0 +1,13 @@
+Antigravity Mobile
+Copyright 2026 KeyExchange
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Author: Prof Ash (ash@keyexchange.org)
+
+This is an unofficial, independent open-source project and is not affiliated with
+or endorsed by Google. "Antigravity" is a Google product name, used here only to
+identify the software this project connects to.
+
+This project uses no third-party code. It implements the Agent Client
+Protocol (https://agentclientprotocol.com) from its public specification.

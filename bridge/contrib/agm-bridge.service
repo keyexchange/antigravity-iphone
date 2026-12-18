@@ -1,0 +1,23 @@
+# Copyright 2026 KeyExchange. SPDX-License-Identifier: Apache-2.0
+# Runs agm-bridge as a systemd user service (Linux).
+#   mkdir -p ~/.config/systemd/user && cp agm-bridge.service ~/.config/systemd/user/
+#   Edit the paths below, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now agm-bridge
+#   loginctl enable-linger "$USER"   # keep it running after you log out
+#   journalctl --user -u agm-bridge -f
+[Unit]
+Description=Antigravity Mobile bridge
+After=network-online.target
+
+[Service]
+Environment=PATH=%h/.gemini/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node %h/antigravity-mobile/bridge/bin/agm-bridge.js serve --workspace %h/code
+Restart=on-failure
+RestartSec=5
+# Stops the agent from gaining privileges, for example through sudo.
+# Remove it if your agent needs sudo.
+NoNewPrivileges=yes
+PrivateTmp=no
+
+[Install]
+WantedBy=default.target

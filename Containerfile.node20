@@ -1,0 +1,9 @@
+# Copyright 2026 KeyExchange
+# SPDX-License-Identifier: Apache-2.0
+#
+# The oldest Node the bridge supports, plus openssl for the HTTPS test.
+# Used by `make test-bridge-node20`.
+#
+#   podman build -t localhost/agm-node20:1 -f Containerfile.node20 .
+FROM docker.io/library/node:20.10.0-alpine
+RUN apk add --no-cache openssl

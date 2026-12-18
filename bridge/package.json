@@ -1,0 +1,27 @@
+{
+  "name": "agm-bridge",
+  "version": "0.2.3",
+  "description": "Desktop bridge that lets the Antigravity Mobile iPhone app drive the Antigravity agent (agy acp) running on your Mac or Linux machine. Any ACP agent can be used in its place.",
+  "license": "Apache-2.0",
+  "author": "Prof Ash <ash@keyexchange.org>",
+  "type": "module",
+  "bin": {
+    "agm-bridge": "bin/agm-bridge.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "contrib",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "start": "node bin/agm-bridge.js serve",
+    "test": "node --test --test-reporter=spec test/*.test.js",
+    "lint": "node --check bin/agm-bridge.js && for f in src/*.js scripts/*.mjs test/*.js test/fixtures/*.js; do node --check \"$f\" || exit 1; done"
+  },
+  "dependencies": {}
+}
